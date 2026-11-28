@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-zenqo-canvas: #07090E;
+  --color-zenqo-surface: #0E131F;
+  --color-zenqo-deep: #161F30;
+  --color-zenqo-electric: #2563EB;
+  --color-zenqo-cyan: #38BDF8;
+  --color-zenqo-white: #FFFFFF;
+  --color-zenqo-muted: #94A3B8;
+}
+
+:root {
+  font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #07090E;
+  color: #CBD5E1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.011em;
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+/* Studio display headings font utility: unified refined Manrope */
+.font-display {
+  font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Deep discreet surface shadows */
+.zenqo-shadow {
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.zenqo-card {
+  background-color: #0E131F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.zenqo-card:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+/* Performance hardware acceleration hints */
+.gpu-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Infinite Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Authentic cosmic meteor trajectories: appear out of thin air, streak, and vanish */
+@keyframes shootingStar1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(32deg);
+    opacity: 0;
+  }
+  0.8% {
+    opacity: 0;
+  }
+  2.5% {
+    opacity: 1;
+    transform: translate3d(90px, 56px, 0) scale(1) rotate(32deg);
+  }
+  13% {
+    opacity: 1;
+    transform: translate3d(640px, 400px, 0) scale(1) rotate(32deg);
+  }
+  16% {
+    opacity: 0;
+    transform: translate3d(820px, 512px, 0) scale(0.6) rotate(32deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(820px, 512px, 0) scale(0.6) rotate(32deg);
+  }
+}
+
+@keyframes shootingStar2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(35deg);
+    opacity: 0;
+  }
+  0.8% {
+    opacity: 0;
+  }
+  2.5% {
+    opacity: 1;
+    transform: translate3d(80px, 56px, 0) scale(1) rotate(35deg);
+  }
+  12% {
+    opacity: 0.95;
+    transform: translate3d(540px, 378px, 0) scale(1) rotate(35deg);
+  }
+  15% {
+    opacity: 0;
+    transform: translate3d(700px, 490px, 0) scale(0.6) rotate(35deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(700px, 490px, 0) scale(0.6) rotate(35deg);
+  }
+}
+
+.animate-shooting-star {
+  opacity: 0;
+  animation: shootingStar1 8s cubic-bezier(0.2, 0.8, 0.4, 1) 0.6s infinite both;
+}
+
+.animate-shooting-star-delayed {
+  opacity: 0;
+  animation: shootingStar2 11s cubic-bezier(0.2, 0.8, 0.4, 1) 4.2s infinite both;
+}
+
+/* Gradient flow animation for highlighted text */
+@keyframes textGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-text-shimmer {
+  background-size: 200% auto;
+  animation: textGradientFlow 5s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07090E;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}

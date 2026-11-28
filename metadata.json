@@ -1,0 +1,6 @@
+{
+  "name": "ZENQO · Desarrollo Web y Soluciones Digitales",
+  "description": "Sitio web oficial de ZENQO: páginas web modernas, tiendas online y sistemas a medida en Santa Fe, Argentina.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
