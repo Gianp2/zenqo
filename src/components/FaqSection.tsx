@@ -44,7 +44,7 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="relative py-14 sm:py-20 bg-black border-t border-white/[0.04] overflow-hidden">
+    <section id="faq" className="relative py-14 sm:py-20 bg-black overflow-hidden">
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

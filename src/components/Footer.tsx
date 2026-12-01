@@ -20,7 +20,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-black border-t border-white/[0.04] py-12 text-[#D9DDE6] text-xs">
+    <footer className="bg-black py-12 text-[#D9DDE6] text-xs">
       <motion.div
         initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
         whileInView={{ opacity: 1, y: 0 }}

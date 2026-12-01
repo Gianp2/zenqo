@@ -10,6 +10,7 @@ import Hero from './components/Hero';
 import TechMarquee from './components/TechMarquee';
 import AboutUs from './components/AboutUs';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import SeoHead from './components/SeoHead';
 import { scrollToSection, preloadLazySections } from './utils/scroll';
 
 // Lazy-load below-the-fold sections to minimize initial JS payload & speed up FCP/LCP
@@ -52,6 +53,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <SeoHead />
       <div className="min-h-screen bg-[#07090E] text-slate-300 selection:bg-blue-600 selection:text-white flex flex-col font-sans">
       <Navbar onOpenContact={handleOpenContact} />
 

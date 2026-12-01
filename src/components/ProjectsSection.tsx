@@ -6,7 +6,7 @@ import {
   useReducedMotion,
   type MotionValue,
 } from 'motion/react';
-import { ChevronLeft, ChevronRight, ArrowUpRight, Monitor, Check } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Monitor, Check } from 'lucide-react';
 import { PROJECTS, type ProjectItem, type ProjectSlide } from '../data/projects';
 
 function ProjectSlideMedia({
@@ -292,20 +292,6 @@ function StackedProjectCard({
                 {project.description}
               </p>
             </div>
-
-            {project.demoUrl && (
-              <div className="shrink-0 sm:pt-1">
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600/15 hover:bg-blue-600/25 border border-blue-500/30 hover:border-cyan-400/50 text-xs font-semibold text-blue-300 hover:text-white transition-colors whitespace-nowrap"
-                >
-                  <span>Ver proyecto</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            )}
           </div>
 
           {project.highlights.length > 0 && (
@@ -341,7 +327,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="proyectos"
-      className="relative py-14 sm:py-20 bg-[#060911] border-t border-white/[0.04] overflow-x-clip"
+      className="relative py-14 sm:py-20 bg-[#060911] overflow-x-clip"
     >
       {/* Seamless top electric-blue & cyan ambient light */}
       <div

@@ -20,7 +20,7 @@ export default function TechMarquee() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="relative py-3.5 sm:py-4 bg-[#0A0E18] border-y border-white/[0.08] overflow-hidden select-none"
+      className="relative py-3.5 sm:py-4 bg-[#0A0E18] overflow-hidden select-none"
     >
       {/* Subtle edge fade overlays */}
       <div

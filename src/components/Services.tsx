@@ -203,7 +203,7 @@ export default function Services({ onSelectService }: ServicesProps) {
   };
 
   return (
-    <section id="servicios" className="relative py-14 sm:py-20 bg-[#0A0D15] border-y border-white/[0.06] overflow-x-clip">
+    <section id="servicios" className="relative py-14 sm:py-20 bg-[#0A0D15] overflow-x-clip">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

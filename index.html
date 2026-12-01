@@ -1,25 +1,149 @@
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es-AR" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZENQO · Desarrollo Web y Soluciones Digitales | Santa Fe, Argentina</title>
-    <meta name="description" content="En ZENQO creamos páginas web modernas, tiendas online y sistemas a medida para impulsar tu negocio. Soluciones digitales prácticas desde Santa Fe, Argentina." />
-    <meta property="og:title" content="ZENQO · Desarrollo Web y Soluciones Digitales" />
-    <meta property="og:description" content="Transformamos ideas en soluciones digitales. Páginas web y sistemas personalizados para potenciar negocios." />
+
+    <!-- Primary SEO -->
+    <title>ZENQO · Desarrollo Web y Soluciones Digitales</title>
+    <meta
+      name="description"
+      content="Sitio web oficial de ZENQO: páginas web modernas, tiendas online y sistemas a medida en Santa Fe, Argentina."
+    />
+    <meta
+      name="keywords"
+      content="ZENQO, desarrollo web, diseño web, páginas web modernas, catálogos web, tiendas online WhatsApp, sistemas a medida, gestión de turnos, software Santa Fe, Argentina"
+    />
+    <meta name="author" content="ZENQO" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <!-- Theme & Background Colors -->
+    <meta name="theme-color" content="#07090E" />
+    <meta name="msapplication-TileColor" content="#07090E" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="ZENQO" />
+    <meta name="apple-mobile-web-app-title" content="ZENQO" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Open Graph (Instagram, WhatsApp, Facebook, LinkedIn) -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ZENQO" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta
+      property="og:title"
+      content="ZENQO · Desarrollo Web y Soluciones Digitales"
+    />
+    <meta
+      property="og:description"
+      content="Sitio web oficial de ZENQO: páginas web modernas, tiendas online y sistemas a medida en Santa Fe, Argentina."
+    />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:secure_url" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="ZENQO · Desarrollo Web, Catálogos Web y Sistemas a Medida"
+    />
+
+    <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#000000" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" type="image/webp" href="/assets/optimized/hero-space.webp" fetchpriority="high">
-    <link rel="preload" as="image" type="image/webp" href="/assets/optimized/pantallas-zenqo.webp">
-    <link rel="preload" as="image" type="image/webp" href="/assets/optimized/astronauta-zenqo.webp">
+    <meta name="twitter:url" content="%VITE_SITE_URL%/" />
+    <meta
+      name="twitter:title"
+      content="ZENQO · Desarrollo Web y Soluciones Digitales"
+    />
+    <meta
+      name="twitter:description"
+      content="Sitio web oficial de ZENQO: páginas web modernas, tiendas online y sistemas a medida en Santa Fe, Argentina."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="ZENQO · Desarrollo Web, Catálogos Web y Sistemas a Medida"
+    />
+
+    <!-- Favicons & Web App Manifest -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "%VITE_SITE_URL%/#organization",
+            "name": "ZENQO",
+            "url": "%VITE_SITE_URL%/",
+            "logo": "%VITE_SITE_URL%/android-chrome-512x512.png",
+            "image": "%VITE_SITE_URL%/og-image.png",
+            "description": "Sitio web oficial de ZENQO: páginas web modernas, tiendas online y sistemas a medida en Santa Fe, Argentina.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Santa Fe",
+              "addressCountry": "AR"
+            },
+            "areaServed": "AR"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "%VITE_SITE_URL%/#website",
+            "url": "%VITE_SITE_URL%/",
+            "name": "ZENQO",
+            "inLanguage": "es-AR",
+            "publisher": {
+              "@id": "%VITE_SITE_URL%/#organization"
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Fonts & Critical Asset Preloads -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/optimized/hero-space.webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/optimized/pantallas-zenqo.webp"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/optimized/astronauta-zenqo.webp"
+    />
   </head>
-  <body class="bg-black text-[#D9DDE6] antialiased selection:bg-[#008CFF] selection:text-white">
+  <body
+    class="bg-[#07090E] text-[#D9DDE6] antialiased selection:bg-[#008CFF] selection:text-white"
+  >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

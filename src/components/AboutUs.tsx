@@ -48,7 +48,7 @@ export default function AboutUs() {
   return (
     <section
       id="nosotros"
-      className="relative py-14 sm:py-20 bg-black overflow-hidden border-t border-white/[0.04]"
+      className="relative py-14 sm:py-20 bg-black overflow-hidden"
     >
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Row: Editorial Header + 2x2 Architectural Metrics Matrix */}

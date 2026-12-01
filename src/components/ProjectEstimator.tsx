@@ -196,7 +196,7 @@ export default function ProjectEstimator() {
   };
 
   return (
-    <section id="cotizador" className="relative py-14 sm:py-20 bg-[#090C12] border-t border-white/[0.06]">
+    <section id="cotizador" className="relative py-14 sm:py-20 bg-[#090C12]">
       <div className="relative max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div

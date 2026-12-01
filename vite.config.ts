@@ -1,11 +1,37 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
 
-export default defineConfig(() => {
+const DEFAULT_SITE_URL =
+  'https://ais-pre-hpghlzpbatrvncdi5n4whk-232173107746.us-east5.run.app';
+
+function resolveSiteUrl(isBuild: boolean): string {
+  const explicit = process.env.VITE_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/+$/, '');
+
+  const appUrl = process.env.APP_URL?.trim();
+  if (appUrl) {
+    const clean = appUrl.replace(/\/+$/, '');
+    return isBuild ? clean.replace('https://ais-dev-', 'https://ais-pre-') : clean;
+  }
+
+  return DEFAULT_SITE_URL;
+}
+
+function seoHtmlTransformPlugin(isBuild: boolean): Plugin {
   return {
-    plugins: [react(), tailwindcss()],
+    name: 'zenqo-seo-url-transform',
+    transformIndexHtml(html) {
+      return html.replace(/%VITE_SITE_URL%/g, resolveSiteUrl(isBuild));
+    },
+  };
+}
+
+export default defineConfig(({command}) => {
+  const isBuild = command === 'build';
+  return {
+    plugins: [react(), tailwindcss(), seoHtmlTransformPlugin(isBuild)],
     resolve: {
       alias: {
         '@': path.resolve(import.meta.dirname, '.'),
