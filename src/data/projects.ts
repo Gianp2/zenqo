@@ -1,10 +1,13 @@
 export interface ProjectSlide {
   id: string;
-  /** Ruta a captura real en /public/assets/... (opcional hasta cargar imágenes reales) */
-  src?: string;
+  /** Ruta optimizada WebP en /public/assets/projects/... */
+  src: string;
+  /** Respaldo PNG original en /public/assets/aistudio/... */
+  fallbackSrc?: string;
   alt: string;
   label: string;
-  slotHint: string;
+  width: number;
+  height: number;
 }
 
 export interface ProjectItem {
@@ -15,7 +18,7 @@ export interface ProjectItem {
   highlights: string[];
   /** Solo definido en proyectos con demo pública habilitada */
   demoUrl?: string;
-  /** Proyectos con demo pública usan 1 imagen de portada; proyectos privados usan carrusel */
+  /** Proyectos con demo pública usan 1 imagen de portada; proyectos privados permiten abrir visor ampliado */
   slides: ProjectSlide[];
 }
 
@@ -36,10 +39,12 @@ export const PROJECTS: ProjectItem[] = [
     slides: [
       {
         id: 'cecla-1',
-        src: '/assets/aistudio/image_fc062b16.png',
+        src: '/assets/projects/cecla-1.webp',
+        fallbackSrc: '/assets/aistudio/image_fc062b16.png',
         alt: 'Portada del sitio institucional CECLA N.º 111',
         label: 'Portada institucional',
-        slotHint: '/assets/projects/cecla-1.webp',
+        width: 1352,
+        height: 635,
       },
     ],
   },
@@ -59,19 +64,21 @@ export const PROJECTS: ProjectItem[] = [
     slides: [
       {
         id: 'tatanino-1',
-        src: '/assets/aistudio/image_6dd23817.png',
+        src: '/assets/projects/tatanino-1.webp',
+        fallbackSrc: '/assets/aistudio/image_6dd23817.png',
         alt: 'Portada principal de Tatanino — Tiempo de jugar',
         label: 'Portada e ingreso familias',
-        slotHint: '/assets/projects/tatanino-1.webp',
+        width: 1347,
+        height: 630,
       },
     ],
   },
   {
     id: 'catalogo-iphone',
     name: 'Catálogo iPhone',
-    solutionType: 'Catálogo digital',
+    solutionType: 'Catálogo Web',
     description:
-      'Catálogo digital de iPhones nuevos y seminuevos con filtros, ficha técnica y consulta directa por WhatsApp.',
+      'Catálogo web de iPhones nuevos y seminuevos con filtros, ficha técnica y consulta directa por WhatsApp.',
     highlights: [
       'Equipos nuevos y seminuevos',
       'Filtros por modelo y capacidad',
@@ -82,10 +89,12 @@ export const PROJECTS: ProjectItem[] = [
     slides: [
       {
         id: 'iphone-1',
-        src: '/assets/aistudio/image_f330be64.png',
+        src: '/assets/projects/iphone-1.webp',
+        fallbackSrc: '/assets/aistudio/image_f330be64.png',
         alt: 'Portada del Catálogo iPhone — Arista Mobile',
         label: 'Portada del catálogo',
-        slotHint: '/assets/projects/iphone-1.webp',
+        width: 1165,
+        height: 600,
       },
     ],
   },
@@ -105,10 +114,12 @@ export const PROJECTS: ProjectItem[] = [
     slides: [
       {
         id: 'fabrica-1',
-        src: '/assets/aistudio/image_f0f49115.png',
+        src: '/assets/projects/vortex-cnc-1.webp',
+        fallbackSrc: '/assets/aistudio/image_f0f49115.png',
         alt: 'Portada de VORTEX CNC — Maquinarias industriales',
         label: 'Portada industrial',
-        slotHint: '/assets/projects/vortex-cnc-1.webp',
+        width: 1365,
+        height: 623,
       },
     ],
   },
@@ -127,17 +138,21 @@ export const PROJECTS: ProjectItem[] = [
     slides: [
       {
         id: 'elege-1',
-        src: '/assets/aistudio/image_f018d127.png',
+        src: '/assets/projects/elege-1.webp',
+        fallbackSrc: '/assets/aistudio/image_f018d127.png',
         alt: 'Panel operativo de Lavadero eLeGe con resumen de pedidos, prendas, caja y saldos',
         label: 'Panel operativo y resumen del día',
-        slotHint: '/assets/projects/elege-1.webp',
+        width: 1364,
+        height: 628,
       },
       {
         id: 'elege-2',
-        src: '/assets/aistudio/image_780ea40a.png',
+        src: '/assets/projects/elege-2.webp',
+        fallbackSrc: '/assets/aistudio/image_780ea40a.png',
         alt: 'Lector QR e identificador de prendas y comprobantes en Lavadero eLeGe',
         label: 'Lector QR e identificador de prendas',
-        slotHint: '/assets/projects/elege-2.webp',
+        width: 1365,
+        height: 629,
       },
     ],
   },
@@ -156,17 +171,21 @@ export const PROJECTS: ProjectItem[] = [
     slides: [
       {
         id: 'firu-1',
-        src: '/assets/aistudio/image_d11ede1c.png',
+        src: '/assets/projects/firu-1.webp',
+        fallbackSrc: '/assets/aistudio/image_d11ede1c.png',
         alt: 'Panel general y resumen operativo de Firu House con ventas, ganancias y alertas de stock',
         label: 'Panel general y métricas de caja',
-        slotHint: '/assets/projects/firu-1.webp',
+        width: 1350,
+        height: 628,
       },
       {
         id: 'firu-2',
-        src: '/assets/aistudio/image_2b21952e.png',
+        src: '/assets/projects/firu-2.webp',
+        fallbackSrc: '/assets/aistudio/image_2b21952e.png',
         alt: 'Punto de venta Caja POS de Firu House con combos, bebidas y medios de pago',
         label: 'Punto de venta (Caja POS) y combos',
-        slotHint: '/assets/projects/firu-2.webp',
+        width: 1365,
+        height: 633,
       },
     ],
   },

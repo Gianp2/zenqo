@@ -6,75 +6,43 @@ import {
   useReducedMotion,
   type MotionValue,
 } from 'motion/react';
-import { ChevronLeft, ChevronRight, Monitor, Check } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, Check } from 'lucide-react';
 import { PROJECTS, type ProjectItem, type ProjectSlide } from '../data/projects';
+import ProjectLightbox from './ProjectLightbox';
 
 function ProjectSlideMedia({
   slide,
-  projectName,
-  hasLink,
+  isInteractive,
+  eager = false,
 }: {
   slide: ProjectSlide;
-  projectName: string;
-  hasLink: boolean;
+  isInteractive: boolean;
+  eager?: boolean;
 }) {
-  const [hasError, setHasError] = useState(false);
+  const [useFallback, setUseFallback] = useState(false);
 
-  if (slide.src && !hasError) {
-    return (
-      <img
-        src={slide.src}
-        alt={slide.alt}
-        loading="lazy"
-        decoding="async"
-        onError={() => setHasError(true)}
-        className={`w-full h-full object-cover object-top select-none ${
-          hasLink
-            ? 'transition-transform duration-500 ease-out group-hover/media:scale-[1.015]'
-            : ''
-        }`}
-      />
-    );
-  }
+  const src = useFallback && slide.fallbackSrc ? slide.fallbackSrc : slide.src;
 
   return (
-    <div className="w-full h-full flex flex-col justify-between bg-gradient-to-br from-[#0B1221] via-[#070C16] to-[#05080F] p-5 sm:p-7 select-none">
-      <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="w-1.5 h-1.5 rounded-full bg-white/15" />
-          <span className="w-1.5 h-1.5 rounded-full bg-white/15" />
-          <span className="w-1.5 h-1.5 rounded-full bg-white/15" />
-        </div>
-        <span className="truncate max-w-[70%] text-slate-400/80">
-          {projectName}
-        </span>
-      </div>
-
-      <div className="my-auto flex flex-col items-center justify-center text-center px-4">
-        <div
-          className={`w-11 h-11 rounded-xl bg-blue-500/[0.08] border border-cyan-400/20 flex items-center justify-center text-cyan-400/85 mb-3 ${
-            hasLink
-              ? 'group-hover/media:border-cyan-400/45 group-hover/media:bg-blue-500/15 transition-colors duration-200'
-              : ''
-          }`}
-        >
-          <Monitor className="w-5 h-5" />
-        </div>
-        <p className="text-xs sm:text-sm font-semibold text-slate-200 tracking-tight mb-1">
-          {slide.label}
-        </p>
-        <p className="text-[11px] text-slate-500">
-          {hasLink
-            ? 'Tocar para abrir proyecto · Portada pendiente'
-            : 'Espacio preparado para captura real'}
-        </p>
-      </div>
-
-      <div className="flex items-center justify-between text-[10px] font-mono text-slate-600">
-        <span>2:1</span>
-        <span className="truncate">{slide.slotHint}</span>
-      </div>
-    </div>
+    <img
+      src={src}
+      alt={slide.alt}
+      width={slide.width}
+      height={slide.height}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      draggable={false}
+      onError={() => {
+        if (!useFallback && slide.fallbackSrc) {
+          setUseFallback(true);
+        }
+      }}
+      className={`w-full h-full object-cover object-top select-none ${
+        isInteractive
+          ? 'transition-transform duration-500 ease-out group-hover/media:scale-[1.018]'
+          : ''
+      }`}
+    />
   );
 }
 
@@ -85,6 +53,7 @@ function StackedProjectCard({
   cardRef,
   nextCardRef,
   shouldReduceMotion,
+  onOpenLightbox,
 }: {
   project: ProjectItem;
   index: number;
@@ -92,11 +61,13 @@ function StackedProjectCard({
   cardRef: RefObject<HTMLDivElement | null>;
   nextCardRef: RefObject<HTMLDivElement | null> | null;
   shouldReduceMotion: boolean | null;
+  onOpenLightbox: (project: ProjectItem, slideIndex: number) => void;
 }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  const isCarousel = !project.demoUrl && project.slides.length > 1;
+  const isPrivateShowcase = !project.demoUrl;
+  const isCarousel = isPrivateShowcase && project.slides.length > 1;
   const coverSlide = project.slides[0];
   const currentSlide = project.slides[activeSlide] || coverSlide;
 
@@ -156,106 +127,136 @@ function StackedProjectCard({
         }}
         className="relative rounded-2xl bg-[#0A0F1A] border border-white/[0.09] shadow-[0_22px_54px_rgba(0,0,0,0.78)] overflow-hidden"
       >
-        {/* Full-Width Prominent Showcase Media Stage */}
-        <div className="relative aspect-[16/9] sm:aspect-[2/1] w-full bg-[#05080F] border-b border-white/[0.07] overflow-hidden group">
-          {isCarousel ? (
-            <>
-              {/* Multi-slide Carousel (for private systems without public demo link) */}
-              <div
-                ref={trackRef}
-                onScroll={handleScroll}
-                className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-y"
-                aria-roledescription="carousel"
-                aria-label={`Capturas de ${project.name}`}
-              >
-                {project.slides.map((slide) => (
-                  <div key={slide.id} className="w-full h-full shrink-0 snap-center">
-                    <ProjectSlideMedia
-                      slide={slide}
-                      projectName={project.name}
-                      hasLink={false}
-                    />
-                  </div>
-                ))}
-              </div>
-
-              {/* Subtle bottom gradient ONLY for carousel controls contrast */}
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 via-black/20 to-transparent"
-                aria-hidden="true"
-              />
-
-              {/* Prev / Next Carousel Arrows */}
-              <button
-                type="button"
-                onClick={() =>
-                  goToSlide(activeSlide === 0 ? totalSlides - 1 : activeSlide - 1)
-                }
-                aria-label={`Captura anterior de ${project.name}`}
-                className="z-20 absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/65 hover:bg-black/90 border border-white/15 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity duration-150 cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  goToSlide(activeSlide === totalSlides - 1 ? 0 : activeSlide + 1)
-                }
-                aria-label={`Siguiente captura de ${project.name}`}
-                className="z-20 absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/65 hover:bg-black/90 border border-white/15 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity duration-150 cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-
-              {/* Bottom Slide Counter + Pagination Dots */}
-              <div className="z-20 absolute inset-x-3.5 bottom-3 flex items-center justify-between pointer-events-none">
-                <span className="text-[10px] font-mono tabular-nums text-slate-300 bg-black/60 px-2 py-0.5 rounded-md border border-white/[0.08]">
-                  0{activeSlide + 1} / 0{totalSlides}
-                </span>
-
-                <div className="flex items-center gap-1.5 pointer-events-auto bg-black/60 px-2.5 py-1 rounded-full border border-white/[0.08]">
-                  {project.slides.map((slide, sIdx) => {
-                    const isActive = sIdx === activeSlide;
-                    return (
+        {/* Padded Studio Viewport Stage matching 21:10 desktop screenshot proportions */}
+        <div className="p-2.5 sm:p-3.5 bg-[#060A13] border-b border-white/[0.06]">
+          <div className="relative aspect-[21/10] w-full rounded-xl bg-[#05080F] ring-1 ring-white/[0.09] overflow-hidden group shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
+            {isPrivateShowcase ? (
+              <>
+                {isCarousel ? (
+                  <div
+                    ref={trackRef}
+                    onScroll={handleScroll}
+                    className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-y"
+                    aria-roledescription="carousel"
+                    aria-label={`Capturas de ${project.name}`}
+                  >
+                    {project.slides.map((slide, sIdx) => (
                       <button
                         key={slide.id}
                         type="button"
-                        onClick={() => goToSlide(sIdx)}
-                        aria-label={`Ver ${slide.label}`}
-                        aria-current={isActive ? 'true' : 'false'}
-                        className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
-                          isActive
-                            ? 'w-4 bg-cyan-400'
-                            : 'w-1.5 bg-white/30 hover:bg-white/60'
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            </>
-          ) : project.demoUrl ? (
-            /* Single Unobstructed Cover Image (clickable directly to demoUrl) */
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Abrir proyecto ${project.name}`}
-              className="group/media relative block w-full h-full cursor-pointer focus:outline-none"
-            >
-              <ProjectSlideMedia
-                slide={coverSlide}
-                projectName={project.name}
-                hasLink={true}
-              />
-            </a>
-          ) : (
-            <ProjectSlideMedia
-              slide={coverSlide}
-              projectName={project.name}
-              hasLink={false}
-            />
-          )}
+                        onClick={() => onOpenLightbox(project, sIdx)}
+                        aria-label={`Ampliar captura ${slide.label} de ${project.name}`}
+                        className="group/media relative w-full h-full shrink-0 snap-center cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                      >
+                        <ProjectSlideMedia slide={slide} isInteractive={true} />
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onOpenLightbox(project, 0)}
+                    aria-label={`Ampliar captura de ${project.name}`}
+                    className="group/media relative block w-full h-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
+                    <ProjectSlideMedia slide={coverSlide} isInteractive={true} />
+                  </button>
+                )}
+
+                {/* Discreet studio expand button for private showcase projects */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenLightbox(project, activeSlide);
+                  }}
+                  aria-label={`Abrir galería ampliada de ${project.name}`}
+                  className="z-20 absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-9 h-9 rounded-lg bg-[#070B14]/75 hover:bg-[#0B1222]/95 backdrop-blur-md border border-white/15 hover:border-cyan-400/50 text-slate-200 hover:text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-150 cursor-pointer shadow-md"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                </button>
+
+                {isCarousel && (
+                  <>
+                    {/* Bottom scrim ONLY behind controls for legibility */}
+                    <div
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
+                      aria-hidden="true"
+                    />
+
+                    {/* Prev / Next Carousel Arrows */}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        goToSlide(activeSlide === 0 ? totalSlides - 1 : activeSlide - 1);
+                      }}
+                      aria-label={`Captura anterior de ${project.name}`}
+                      className="z-20 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#070B14]/75 hover:bg-[#0B1222]/95 backdrop-blur-md border border-white/15 hover:border-cyan-400/45 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-150 cursor-pointer shadow-md"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        goToSlide(activeSlide === totalSlides - 1 ? 0 : activeSlide + 1);
+                      }}
+                      aria-label={`Siguiente captura de ${project.name}`}
+                      className="z-20 absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#070B14]/75 hover:bg-[#0B1222]/95 backdrop-blur-md border border-white/15 hover:border-cyan-400/45 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-150 cursor-pointer shadow-md"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+
+                    {/* Clean Pagination Controls */}
+                    <div className="z-20 absolute inset-x-3 bottom-2.5 flex items-center justify-between pointer-events-none">
+                      <span className="text-[10px] font-mono tabular-nums text-slate-200 bg-[#070B14]/75 backdrop-blur-md px-2 py-0.5 rounded-md border border-white/10">
+                        0{activeSlide + 1} / 0{totalSlides}
+                      </span>
+
+                      <div className="flex items-center gap-1.5 pointer-events-auto bg-[#070B14]/75 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/10">
+                        {project.slides.map((slide, sIdx) => {
+                          const isActive = sIdx === activeSlide;
+                          return (
+                            <button
+                              key={slide.id}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                goToSlide(sIdx);
+                              }}
+                              aria-label={`Ver ${slide.label}`}
+                              aria-current={isActive ? 'true' : 'false'}
+                              className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                                isActive
+                                  ? 'w-4 bg-cyan-400'
+                                  : 'w-1.5 bg-white/35 hover:bg-white/65'
+                              }`}
+                            />
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </>
+                )}
+              </>
+            ) : (
+              /* Single Unobstructed Cover Image (clickable directly to demoUrl) */
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Abrir proyecto ${project.name}`}
+                className="group/media relative block w-full h-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <ProjectSlideMedia
+                  slide={coverSlide}
+                  isInteractive={true}
+                  eager={index === 0}
+                />
+              </a>
+            )}
+          </div>
         </div>
 
         {/* Clean, Compact Editorial Details Footer */}
@@ -315,6 +316,10 @@ function StackedProjectCard({
 
 export default function ProjectsSection() {
   const shouldReduceMotion = useReducedMotion();
+  const [lightboxState, setLightboxState] = useState<{
+    project: ProjectItem;
+    slideIndex: number;
+  } | null>(null);
 
   const ref0 = useRef<HTMLDivElement>(null);
   const ref1 = useRef<HTMLDivElement>(null);
@@ -323,6 +328,17 @@ export default function ProjectsSection() {
   const ref4 = useRef<HTMLDivElement>(null);
   const ref5 = useRef<HTMLDivElement>(null);
   const cardRefs = [ref0, ref1, ref2, ref3, ref4, ref5];
+
+  const handleOpenLightbox = useCallback(
+    (project: ProjectItem, slideIndex: number) => {
+      setLightboxState({ project, slideIndex });
+    },
+    []
+  );
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightboxState(null);
+  }, []);
 
   return (
     <section
@@ -367,10 +383,18 @@ export default function ProjectsSection() {
               cardRef={cardRefs[index]}
               nextCardRef={index < PROJECTS.length - 1 ? cardRefs[index + 1] : null}
               shouldReduceMotion={shouldReduceMotion}
+              onOpenLightbox={handleOpenLightbox}
             />
           ))}
         </div>
       </div>
+
+      {/* Interactive High-Resolution Lightbox for Private Projects */}
+      <ProjectLightbox
+        project={lightboxState?.project ?? null}
+        initialSlideIndex={lightboxState?.slideIndex ?? 0}
+        onClose={handleCloseLightbox}
+      />
     </section>
   );
 }
