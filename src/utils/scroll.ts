@@ -4,7 +4,6 @@ export function preloadLazySections() {
     () => import('../components/ProjectsSection'),
     () => import('../components/ShowcaseBanner'),
     () => import('../components/Services'),
-    () => import('../components/ProjectEstimator'),
     () => import('../components/LaunchBanner'),
     () => import('../components/FaqSection'),
     () => import('../components/Footer'),

@@ -20,8 +20,7 @@ const NAV_LINKS: NavItem[] = [
   { id: 'nosotros', index: '02', label: 'Quiénes somos', href: '#nosotros' },
   { id: 'proyectos', index: '03', label: 'Proyectos', href: '#proyectos' },
   { id: 'servicios', index: '04', label: 'Servicios', href: '#servicios' },
-  { id: 'cotizador', index: '05', label: 'Cotizador', href: '#cotizador' },
-  { id: 'faq', index: '06', label: 'Preguntas frecuentes', href: '#faq' },
+  { id: 'faq', index: '05', label: 'Preguntas frecuentes', href: '#faq' },
 ];
 
 export default function Navbar({ onOpenContact }: NavbarProps) {

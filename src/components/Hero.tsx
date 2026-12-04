@@ -236,10 +236,10 @@ export default function Hero({ onExploreProjects }: HeroProps) {
 
           <button
             type="button"
-            onClick={() => scrollToSection('cotizador')}
+            onClick={() => scrollToSection('proyectos')}
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-white/25 rounded-lg transition-all duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap"
           >
-            <span>Configurar proyecto</span>
+            <span>Ver proyectos</span>
           </button>
         </motion.div>
       </div>

@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, type RefObject } from 'react';
+import { useState, useRef, useCallback, useMemo, createRef, type RefObject } from 'react';
 import {
   motion,
   useScroll,
@@ -321,13 +321,10 @@ export default function ProjectsSection() {
     slideIndex: number;
   } | null>(null);
 
-  const ref0 = useRef<HTMLDivElement>(null);
-  const ref1 = useRef<HTMLDivElement>(null);
-  const ref2 = useRef<HTMLDivElement>(null);
-  const ref3 = useRef<HTMLDivElement>(null);
-  const ref4 = useRef<HTMLDivElement>(null);
-  const ref5 = useRef<HTMLDivElement>(null);
-  const cardRefs = [ref0, ref1, ref2, ref3, ref4, ref5];
+  const cardRefs = useMemo(
+    () => PROJECTS.map(() => createRef<HTMLDivElement>()),
+    []
+  );
 
   const handleOpenLightbox = useCallback(
     (project: ProjectItem, slideIndex: number) => {
@@ -389,7 +386,7 @@ export default function ProjectsSection() {
         </div>
       </div>
 
-      {/* Interactive High-Resolution Lightbox for Private Projects */}
+      {/* Premium Glassmorphism Lightbox for Opened Project Images */}
       <ProjectLightbox
         project={lightboxState?.project ?? null}
         initialSlideIndex={lightboxState?.slideIndex ?? 0}

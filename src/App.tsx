@@ -17,7 +17,6 @@ import { scrollToSection, preloadLazySections } from './utils/scroll';
 const ProjectsSection = lazy(() => import('./components/ProjectsSection'));
 const ShowcaseBanner = lazy(() => import('./components/ShowcaseBanner'));
 const Services = lazy(() => import('./components/Services'));
-const ProjectEstimator = lazy(() => import('./components/ProjectEstimator'));
 const LaunchBanner = lazy(() => import('./components/LaunchBanner'));
 const FaqSection = lazy(() => import('./components/FaqSection'));
 const Footer = lazy(() => import('./components/Footer'));
@@ -77,10 +76,6 @@ export default function App() {
 
         <Suspense fallback={<section id="servicios" className="min-h-[420px] bg-[#0A0D15]" />}>
           <Services onSelectService={handleSelectService} />
-        </Suspense>
-
-        <Suspense fallback={<section id="cotizador" className="min-h-[520px] bg-[#090C12]" />}>
-          <ProjectEstimator />
         </Suspense>
 
         <Suspense fallback={<div className="min-h-[320px] bg-black" />}>

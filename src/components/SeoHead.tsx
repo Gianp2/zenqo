@@ -35,12 +35,6 @@ const SECTION_META: SectionMeta[] = [
       'Páginas web profesionales, Catálogos Web sin comisiones y sistemas de turnos o stock a medida para potenciar tu empresa.',
   },
   {
-    id: 'cotizador',
-    title: 'Simulador de proyecto | ZENQO · Cotizá tu solución digital',
-    description:
-      'Configurá tu proyecto digital en simples pasos y recibí asesoramiento directo por WhatsApp con el equipo de ZENQO.',
-  },
-  {
     id: 'faq',
     title: 'Preguntas frecuentes | ZENQO · Desarrollo Web y Soluciones Digitales',
     description:

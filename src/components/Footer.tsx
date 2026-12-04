@@ -15,7 +15,6 @@ export default function Footer() {
     { label: 'Quiénes somos', href: '#nosotros' },
     { label: 'Proyectos', href: '#proyectos' },
     { label: 'Servicios', href: '#servicios' },
-    { label: 'Cotizador', href: '#cotizador' },
     { label: 'Preguntas', href: '#faq' },
   ];
 

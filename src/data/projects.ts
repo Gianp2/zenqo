@@ -24,6 +24,30 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'como-perros-y-gatos',
+    name: 'Como Perros & Gatos',
+    solutionType: 'Web institucional & adopciones',
+    description:
+      'Plataforma web integral para protectora animal en Armstrong con catálogo de animales en adopción responsable, donaciones, denuncias y panel administrativo.',
+    highlights: [
+      'Catálogo de perros y gatos en adopción',
+      'Sección de donaciones y campañas',
+      'Canal de denuncias y castración masiva',
+      'Panel administrativo de gestión interna',
+    ],
+    demoUrl: 'https://www.comoperrosygatosarmstrong.com/',
+    slides: [
+      {
+        id: 'cpyg-1',
+        src: '/assets/projects/comoperrosygatos-1.webp',
+        alt: 'Portada de Como Perros & Gatos Armstrong — Rescate y adopción responsable',
+        label: 'Portada e inicio solidario',
+        width: 1352,
+        height: 635,
+      },
+    ],
+  },
+  {
     id: 'cecla-111',
     name: 'CECLA N.º 111',
     solutionType: 'Web institucional',
