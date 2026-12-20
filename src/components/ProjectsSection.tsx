@@ -6,7 +6,7 @@ import {
   useReducedMotion,
   type MotionValue,
 } from 'motion/react';
-import { ChevronLeft, ChevronRight, Maximize2, Check } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, Check, ArrowUpRight } from 'lucide-react';
 import { PROJECTS, type ProjectItem, type ProjectSlide } from '../data/projects';
 import ProjectLightbox from './ProjectLightbox';
 
@@ -37,9 +37,9 @@ function ProjectSlideMedia({
           setUseFallback(true);
         }
       }}
-      className={`w-full h-full object-cover object-top select-none ${
+      className={`w-full h-full object-contain object-center select-none ${
         isInteractive
-          ? 'transition-transform duration-500 ease-out group-hover/media:scale-[1.018]'
+          ? 'transition-transform duration-500 ease-out group-hover/media:scale-[1.008]'
           : ''
       }`}
     />
@@ -107,207 +107,118 @@ function StackedProjectCard({
   }, [project.slides.length]);
 
   const totalSlides = project.slides.length;
-  const stickyTopPx = 70 + index * 8;
+  const stickyTopPx = 72 + Math.min(index * 5, 25);
+
+  const actionClass = "inline-flex min-h-11 w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-xl bg-white/[0.06] border border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/[0.10] hover:border-blue-400/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400";
 
   return (
     <div
       ref={cardRef}
-      style={{
-        top: `${stickyTopPx}px`,
-        zIndex: 10 + index,
-      }}
-      className={`sticky will-change-transform ${
-        index < total - 1 ? 'mb-14 sm:mb-20' : 'mb-0'
-      }`}
+      style={{ top: stickyTopPx, zIndex: 10 + index }}
+      className={`sticky [@media(max-height:640px)]:static ${index < total - 1 ? 'mb-8 sm:mb-12' : 'mb-0'}`}
     >
       <motion.article
-        style={{
-          scale,
-          transformOrigin: 'top center',
-        }}
-        className="relative rounded-2xl bg-[#0A0F1A] border border-white/[0.09] shadow-[0_22px_54px_rgba(0,0,0,0.78)] overflow-hidden"
+        style={{ scale, transformOrigin: 'top center' }}
+        className="relative overflow-hidden rounded-2xl sm:rounded-[24px] bg-[#0E131F] border border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
       >
-        {/* Padded Studio Viewport Stage matching 21:10 desktop screenshot proportions */}
-        <div className="p-2.5 sm:p-3.5 bg-[#060A13] border-b border-white/[0.06]">
-          <div className="relative aspect-[21/10] w-full rounded-xl bg-[#05080F] ring-1 ring-white/[0.09] overflow-hidden group shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
-            {isPrivateShowcase ? (
-              <>
-                {isCarousel ? (
-                  <div
-                    ref={trackRef}
-                    onScroll={handleScroll}
-                    className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-y"
-                    aria-roledescription="carousel"
-                    aria-label={`Capturas de ${project.name}`}
-                  >
-                    {project.slides.map((slide, sIdx) => (
-                      <button
-                        key={slide.id}
-                        type="button"
-                        onClick={() => onOpenLightbox(project, sIdx)}
-                        aria-label={`Ampliar captura ${slide.label} de ${project.name}`}
-                        className="group/media relative w-full h-full shrink-0 snap-center cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-                      >
-                        <ProjectSlideMedia slide={slide} isInteractive={true} />
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => onOpenLightbox(project, 0)}
-                    aria-label={`Ampliar captura de ${project.name}`}
-                    className="group/media relative block w-full h-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-                  >
-                    <ProjectSlideMedia slide={coverSlide} isInteractive={true} />
-                  </button>
-                )}
+        {/* Project identity: no badges or repeated numbering */}
+        <div className="px-4 pt-4 pb-3 sm:px-6 sm:pt-5 sm:pb-4">
+          <p className="text-xs font-medium text-slate-400 mb-1">{project.solutionType}</p>
+          <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white break-words">{project.name}</h3>
+        </div>
 
-                {/* Discreet studio expand button for private showcase projects */}
+        {/* Real screenshots, without obstructive overlays */}
+        <div className="mx-3 sm:mx-5 overflow-hidden rounded-xl bg-[#07090E] border border-white/[0.07]">
+          <div className="relative aspect-[21/10] w-full overflow-hidden">
+            {isPrivateShowcase ? (
+              isCarousel ? (
+                <div
+                  ref={trackRef}
+                  onScroll={handleScroll}
+                  className="flex h-full w-full overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-auto overscroll-x-contain"
+                  aria-roledescription="carousel"
+                  aria-label={`Capturas de ${project.name}`}
+                >
+                  {project.slides.map((slide, sIdx) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => onOpenLightbox(project, sIdx)}
+                      aria-label={`Ampliar captura ${slide.label} de ${project.name}`}
+                      className="group/media relative w-full h-full shrink-0 snap-center cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-400"
+                    >
+                      <ProjectSlideMedia slide={slide} isInteractive={!shouldReduceMotion} />
+                    </button>
+                  ))}
+                </div>
+              ) : (
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOpenLightbox(project, activeSlide);
-                  }}
-                  aria-label={`Abrir galería ampliada de ${project.name}`}
-                  className="z-20 absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-9 h-9 rounded-lg bg-[#070B14]/75 hover:bg-[#0B1222]/95 backdrop-blur-md border border-white/15 hover:border-cyan-400/50 text-slate-200 hover:text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-150 cursor-pointer shadow-md"
+                  onClick={() => onOpenLightbox(project, 0)}
+                  aria-label={`Ampliar captura de ${project.name}`}
+                  className="group/media relative block w-full h-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-400"
                 >
-                  <Maximize2 className="w-4 h-4" />
+                  <ProjectSlideMedia slide={coverSlide} isInteractive={!shouldReduceMotion} />
                 </button>
-
-                {isCarousel && (
-                  <>
-                    {/* Bottom scrim ONLY behind controls for legibility */}
-                    <div
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
-                      aria-hidden="true"
-                    />
-
-                    {/* Prev / Next Carousel Arrows */}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        goToSlide(activeSlide === 0 ? totalSlides - 1 : activeSlide - 1);
-                      }}
-                      aria-label={`Captura anterior de ${project.name}`}
-                      className="z-20 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#070B14]/75 hover:bg-[#0B1222]/95 backdrop-blur-md border border-white/15 hover:border-cyan-400/45 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-150 cursor-pointer shadow-md"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        goToSlide(activeSlide === totalSlides - 1 ? 0 : activeSlide + 1);
-                      }}
-                      aria-label={`Siguiente captura de ${project.name}`}
-                      className="z-20 absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#070B14]/75 hover:bg-[#0B1222]/95 backdrop-blur-md border border-white/15 hover:border-cyan-400/45 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-150 cursor-pointer shadow-md"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-
-                    {/* Clean Pagination Controls */}
-                    <div className="z-20 absolute inset-x-3 bottom-2.5 flex items-center justify-between pointer-events-none">
-                      <span className="text-[10px] font-mono tabular-nums text-slate-200 bg-[#070B14]/75 backdrop-blur-md px-2 py-0.5 rounded-md border border-white/10">
-                        0{activeSlide + 1} / 0{totalSlides}
-                      </span>
-
-                      <div className="flex items-center gap-1.5 pointer-events-auto bg-[#070B14]/75 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/10">
-                        {project.slides.map((slide, sIdx) => {
-                          const isActive = sIdx === activeSlide;
-                          return (
-                            <button
-                              key={slide.id}
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                goToSlide(sIdx);
-                              }}
-                              aria-label={`Ver ${slide.label}`}
-                              aria-current={isActive ? 'true' : 'false'}
-                              className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
-                                isActive
-                                  ? 'w-4 bg-cyan-400'
-                                  : 'w-1.5 bg-white/35 hover:bg-white/65'
-                              }`}
-                            />
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </>
-                )}
-              </>
+              )
             ) : (
-              /* Single Unobstructed Cover Image (clickable directly to demoUrl) */
               <a
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Abrir proyecto ${project.name}`}
-                className="group/media relative block w-full h-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="group/media relative block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-400"
               >
-                <ProjectSlideMedia
-                  slide={coverSlide}
-                  isInteractive={true}
-                  eager={index === 0}
-                />
+                <ProjectSlideMedia slide={coverSlide} isInteractive={!shouldReduceMotion} eager={index === 0} />
               </a>
             )}
           </div>
+          {isCarousel && (
+            <div className="flex items-center gap-1.5 sm:gap-3 px-2 sm:px-3 py-1.5 border-t border-white/[0.07]">
+              <button type="button" onClick={() => goToSlide(activeSlide === 0 ? totalSlides - 1 : activeSlide - 1)}
+                aria-label="Captura anterior" className="w-10 h-10 shrink-0 flex items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-blue-400">
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <span className="min-w-0 flex-1 text-xs text-slate-400 leading-snug">{currentSlide.label}</span>
+              <div className="flex shrink-0 items-center gap-0.5" aria-label="Seleccionar captura">
+                {project.slides.map((slide, sIdx) => (
+                  <button key={slide.id} type="button" onClick={() => goToSlide(sIdx)} aria-label={`Ver ${slide.label}`} aria-current={sIdx === activeSlide ? 'true' : undefined}
+                    className="flex h-10 w-6 items-center justify-center rounded focus-visible:ring-2 focus-visible:ring-blue-400">
+                    <span className={`h-1.5 rounded-full ${sIdx === activeSlide ? 'w-4 bg-blue-400' : 'w-1.5 bg-slate-600'}`} />
+                  </button>
+                ))}
+              </div>
+              <button type="button" onClick={() => goToSlide(activeSlide === totalSlides - 1 ? 0 : activeSlide + 1)}
+                aria-label="Siguiente captura" className="w-10 h-10 shrink-0 flex items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-blue-400">
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Clean, Compact Editorial Details Footer */}
-        <div className="px-5 py-4 sm:px-6 sm:py-5">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-6">
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2.5 mb-1">
-                <span className="text-[11px] font-semibold tracking-wider uppercase text-cyan-400">
-                  {project.solutionType}
-                </span>
-                <span className="text-slate-600 text-[11px]" aria-hidden="true">
-                  ·
-                </span>
-                <span className="text-[11px] font-mono tabular-nums text-slate-500">
-                  0{index + 1} / 0{total}
-                </span>
-                {isCarousel && (
-                  <>
-                    <span className="text-slate-600 text-[11px] hidden sm:inline" aria-hidden="true">
-                      ·
-                    </span>
-                    <span className="text-[11px] text-slate-400 hidden sm:inline">
-                      {currentSlide.label}
-                    </span>
-                  </>
-                )}
-              </div>
-
-              <h3 className="font-display text-lg sm:text-xl font-bold text-white tracking-tight mb-1">
-                {project.name}
-              </h3>
-
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                {project.description}
-              </p>
-            </div>
-          </div>
-
+        <div className="px-4 py-4 sm:px-6 sm:py-5">
+          <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">{project.description}</p>
           {project.highlights.length > 0 && (
-            <ul className="mt-3.5 pt-3 border-t border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
-              {project.highlights.map((item, hIdx) => (
-                <li
-                  key={hIdx}
-                  className="flex items-start gap-2 text-xs text-slate-300 leading-snug"
-                >
-                  <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                  <span>{item}</span>
+            <ul className="mt-3 grid grid-cols-1 min-[420px]:grid-cols-2 gap-x-5 gap-y-2">
+              {project.highlights.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-[13px] text-slate-400 leading-snug">
+                  <Check className="w-3.5 h-3.5 text-blue-400/90 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="min-w-0 break-words">{item}</span>
                 </li>
               ))}
             </ul>
           )}
+          <div className="mt-4 pt-3.5 border-t border-white/[0.07] flex sm:justify-end">
+            {project.demoUrl ? (
+              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={actionClass}>
+                Ver sitio web <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <button type="button" onClick={() => onOpenLightbox(project, activeSlide)} className={actionClass}>
+                Ver capturas <Maximize2 className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
       </motion.article>
     </div>
@@ -356,16 +267,13 @@ export default function ProjectsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl mb-8 sm:mb-11"
+          className="max-w-2xl mb-7 sm:mb-10"
         >
-          <p className="text-xs font-semibold tracking-wider text-cyan-400 uppercase mb-2">
-            Proyectos · Trabajos reales
-          </p>
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight mb-2.5 [text-wrap:balance]">
-            Soluciones digitales reales en funcionamiento.
+            Proyectos realizados
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed [text-wrap:balance]">
-            Webs institucionales, catálogos y sistemas desarrollados a medida para comercios, instituciones y empresas.
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+            Páginas web, catálogos y sistemas a medida para negocios e instituciones.
           </p>
         </motion.div>
 
