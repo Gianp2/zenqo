@@ -63,12 +63,11 @@ export const PROJECTS: ProjectItem[] = [
     slides: [
       {
         id: 'cecla-1',
-        src: '/assets/projects/cecla-1.webp',
-        fallbackSrc: '/assets/aistudio/image_fc062b16.png',
+        src: '/assets/projects/cecla-portada-2026.webp',
         alt: 'Portada del sitio institucional CECLA N.º 111',
         label: 'Portada institucional',
-        width: 1352,
-        height: 635,
+        width: 1343,
+        height: 705,
       },
     ],
   },
