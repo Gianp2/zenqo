@@ -59,7 +59,7 @@ export const PROJECTS: ProjectItem[] = [
       'Galería de talleres y formación',
       'Consultas e inscripciones por WhatsApp',
     ],
-    demoUrl: 'https://cecla.vercel.app',
+    demoUrl: 'https://www.ceclalasparejas.com.ar/',
     slides: [
       {
         id: 'cecla-1',
