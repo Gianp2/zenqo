@@ -32,7 +32,7 @@ export default function ShowcaseBanner() {
     <section className="relative py-16 sm:py-24 bg-[#07090E] overflow-hidden">
       {/* Seamless soft radial ambient glow fading completely to transparent */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_65%_50%,rgba(37,99,235,0.10)_0%,rgba(37,99,235,0.03)_48%,transparent_80%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_65%_50%,rgba(37,99,235,0.065)_0%,rgba(37,99,235,0.02)_48%,transparent_80%)]"
         aria-hidden="true"
       />
 
@@ -48,7 +48,7 @@ export default function ShowcaseBanner() {
           >
             {/* Header: Title and Subtitle */}
             <div className="space-y-3 mb-6 sm:mb-8">
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight [text-wrap:balance]">
+              <h2 className="font-display text-[1.65rem] sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight leading-tight [text-wrap:balance]">
                 Tu negocio, en todas las pantallas.
               </h2>
               <p className="text-sm sm:text-base text-slate-400 leading-relaxed [text-wrap:balance]">
@@ -88,10 +88,10 @@ export default function ShowcaseBanner() {
                     }}
                     className="flex items-center gap-3 text-left justify-center lg:justify-start"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-white/[0.04] text-blue-400 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-blue-400/[0.07] text-blue-400 flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <div className="text-xs sm:text-sm">
+                    <div className="text-sm">
                       <span className="font-semibold text-white">{item.title}</span>
                       <span className="text-slate-400"> — {item.desc}</span>
                     </div>

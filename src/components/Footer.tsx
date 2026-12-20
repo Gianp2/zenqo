@@ -19,7 +19,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-black py-12 text-[#D9DDE6] text-xs">
+    <footer className="bg-black border-t border-white/[0.06] py-10 sm:py-12 text-[#D9DDE6] text-xs">
       <motion.div
         initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -34,7 +34,7 @@ export default function Footer() {
         </div>
 
         {/* Enlaces de navegación centrados */}
-        <nav className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs text-slate-400 mb-6">
+        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-8 text-sm text-slate-400 mb-6">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -57,7 +57,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp ZENQO"
-            className="w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/25 transition-colors"
+            className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/25 transition-colors"
           >
             <WhatsAppIcon className="w-4 h-4" />
           </a>
@@ -66,14 +66,14 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram @zenqo.ar"
-            className="w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/25 transition-colors"
+            className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/25 transition-colors"
           >
             <Instagram className="w-4 h-4" />
           </a>
           <button
             type="button"
             onClick={scrollToTop}
-            className="w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/25 transition-colors cursor-pointer focus:outline-none"
+            className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-slate-400 hover:text-white hover:border-white/25 transition-colors cursor-pointer focus:outline-none"
             aria-label="Volver arriba"
           >
             <ArrowUp className="w-4 h-4" />

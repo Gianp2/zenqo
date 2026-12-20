@@ -109,7 +109,7 @@ function StackedProjectCard({
   const totalSlides = project.slides.length;
   const stickyTopPx = 72 + Math.min(index * 5, 25);
 
-  const actionClass = "inline-flex min-h-11 w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-xl bg-white/[0.06] border border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/[0.10] hover:border-blue-400/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400";
+  const actionClass = "inline-flex min-h-11 w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1A2435] border border-white/[0.09] px-4 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:bg-[#222F45] hover:border-blue-400/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400";
 
   return (
     <div
@@ -119,16 +119,16 @@ function StackedProjectCard({
     >
       <motion.article
         style={{ scale, transformOrigin: 'top center' }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[24px] bg-[#0E131F] border border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
+        className="relative overflow-hidden rounded-2xl sm:rounded-[24px] bg-[#101520] border border-white/[0.09] shadow-[0_16px_42px_rgba(0,0,0,0.30)]"
       >
         {/* Project identity: no badges or repeated numbering */}
         <div className="px-4 pt-4 pb-3 sm:px-6 sm:pt-5 sm:pb-4">
-          <p className="text-xs font-medium text-slate-400 mb-1">{project.solutionType}</p>
+          <p className="text-xs font-medium text-blue-300/90 mb-1.5">{project.solutionType}</p>
           <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white break-words">{project.name}</h3>
         </div>
 
         {/* Real screenshots, without obstructive overlays */}
-        <div className="mx-3 sm:mx-5 overflow-hidden rounded-xl bg-[#07090E] border border-white/[0.07]">
+        <div className="mx-4 sm:mx-6 overflow-hidden rounded-xl bg-[#07090E] border border-white/[0.07]">
           <div className="relative aspect-[21/10] w-full overflow-hidden">
             {isPrivateShowcase ? (
               isCarousel ? (
@@ -201,7 +201,7 @@ function StackedProjectCard({
           {project.highlights.length > 0 && (
             <ul className="mt-3 grid grid-cols-1 min-[420px]:grid-cols-2 gap-x-5 gap-y-2">
               {project.highlights.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[13px] text-slate-400 leading-snug">
+                <li key={item} className="flex items-start gap-2 text-[13px] text-slate-300/90 leading-snug">
                   <Check className="w-3.5 h-3.5 text-blue-400/90 shrink-0 mt-0.5" aria-hidden="true" />
                   <span className="min-w-0 break-words">{item}</span>
                 </li>
@@ -255,7 +255,7 @@ export default function ProjectsSection() {
     >
       {/* Seamless top electric-blue & cyan ambient light */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_34%_at_50%_0%,rgba(37,99,235,0.10)_0%,rgba(56,189,248,0.035)_45%,transparent_80%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_34%_at_50%_0%,rgba(37,99,235,0.055)_0%,rgba(56,189,248,0.02)_45%,transparent_80%)]"
         aria-hidden="true"
       />
 
@@ -269,7 +269,7 @@ export default function ProjectsSection() {
           transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-2xl mb-7 sm:mb-10"
         >
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight mb-2.5 [text-wrap:balance]">
+          <h2 className="font-display text-[1.65rem] sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight leading-tight mb-2.5 [text-wrap:balance]">
             Proyectos realizados
           </h2>
           <p className="text-sm sm:text-base text-slate-400 leading-relaxed">

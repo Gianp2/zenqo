@@ -39,7 +39,7 @@ export default function LaunchBanner() {
               className="relative flex items-center justify-center select-none"
             >
               <div
-                className="absolute w-72 h-72 bg-[radial-gradient(circle_closest-side,rgba(37,99,235,0.16)_0%,rgba(37,99,235,0.05)_55%,transparent_100%)] pointer-events-none"
+                className="absolute w-72 h-72 bg-[radial-gradient(circle_closest-side,rgba(37,99,235,0.10)_0%,rgba(37,99,235,0.03)_55%,transparent_100%)] pointer-events-none"
                 aria-hidden="true"
               />
 
@@ -67,11 +67,11 @@ export default function LaunchBanner() {
               El momento de dar el paso es hoy
             </p>
 
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight [text-wrap:balance]">
+            <h2 className="font-display text-[1.65rem] sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight leading-tight [text-wrap:balance]">
               ¿Listo para hacer despegar tu negocio?
             </h2>
 
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0 [text-wrap:balance]">
+            <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed max-w-xl mx-auto lg:mx-0 [text-wrap:balance]">
               Tu página web o catálogo con WhatsApp listo en 3 a 7 días, con trato directo y 0% comisiones.
             </p>
 
@@ -91,7 +91,7 @@ export default function LaunchBanner() {
                 href="https://wa.me/5493471417071?text=Hola%20ZENQO!%20Quiero%20hacer%20despegar%20mi%20negocio%20con%20una%20soluci%C3%B3n%20digital."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-all duration-150 cursor-pointer group active:scale-[0.98] whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#2856BA] hover:bg-[#3267D4] transition-all duration-150 cursor-pointer group active:scale-[0.98] whitespace-nowrap"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>Empezar por WhatsApp</span>

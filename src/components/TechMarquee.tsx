@@ -20,7 +20,7 @@ export default function TechMarquee() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="relative py-3.5 sm:py-4 bg-[#0A0E18] overflow-hidden select-none"
+      className="relative py-3.5 sm:py-4 bg-[#090D16] border-y border-white/[0.05] overflow-hidden select-none"
     >
       {/* Subtle edge fade overlays */}
       <div
@@ -41,8 +41,8 @@ export default function TechMarquee() {
         >
           {items.concat(items).map((text, idx) => (
             <div key={idx} className="flex items-center gap-8">
-              <span className="text-xs sm:text-sm font-medium tracking-wide text-slate-300 hover:text-white transition-colors flex items-center gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+              <span className="text-xs sm:text-sm font-medium tracking-wide text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-3">
+                <span className="w-1 h-1 rounded-full bg-blue-400/70 shrink-0" />
                 <span>{text}</span>
               </span>
             </div>

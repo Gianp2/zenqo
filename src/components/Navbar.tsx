@@ -118,7 +118,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
           isScrolled
-            ? 'bg-[#07090E]/90 backdrop-blur-md border-b border-white/[0.06] py-3'
+            ? 'bg-[#07090E]/95 backdrop-blur-lg border-b border-white/[0.06] py-3'
             : 'bg-transparent py-4 sm:py-5 border-b border-transparent'
         }`}
       >
@@ -215,7 +215,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: shouldReduceMotion ? 0.1 : 0.3, ease: cubicEase }}
-              className="relative z-10 w-[84vw] max-w-[330px] h-[100dvh] bg-[#080B12] border-r border-white/[0.08] shadow-[16px_0_48px_rgba(0,0,0,0.85)] flex flex-col text-white"
+              className="relative z-10 w-[84vw] max-w-[330px] h-[100dvh] bg-[#0B0F18] border-r border-white/[0.08] shadow-[12px_0_40px_rgba(0,0,0,0.45)] flex flex-col text-white"
             >
               {/* Top Bar: Brand + Single Clean Close Button */}
               <div className="px-6 py-4 sm:py-5 flex items-center justify-between border-b border-white/[0.06] shrink-0">
@@ -246,7 +246,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
                           key={item.href}
                           href={item.href}
                           onClick={(e) => handleLinkClick(e, item.href)}
-                          className="group relative flex items-center justify-between py-3.5 transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:text-white"
+                          className="group relative flex items-center justify-between py-4 transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:text-white"
                         >
                           <div className="flex items-center gap-3.5 min-w-0">
                             <span
@@ -293,7 +293,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
                         setIsOpen(false);
                         onOpenContact();
                       }}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] active:scale-[0.98] transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-[#2856BA] hover:bg-[#3267D4] active:scale-[0.98] transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 whitespace-nowrap"
                     >
                       <span>Hablemos de tu proyecto</span>
                       <ArrowRight className="w-3.5 h-3.5" />

@@ -22,7 +22,7 @@
 
 body {
   font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.005em;
 }
 
 html, body {
@@ -32,7 +32,7 @@ html, body {
 /* Studio display headings font utility: unified refined Manrope */
 .font-display {
   font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 /* Deep discreet surface shadows */
@@ -158,7 +158,7 @@ html, body {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
   background: #07090E;
@@ -168,5 +168,18 @@ html, body {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563EB;
+  background: #34435A;
+}
+
+
+/* Consistent keyboard focus treatment. */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #91b4f4;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-shooting-star, .animate-shooting-star-delayed, .animate-text-shimmer {
+    animation: none;
+  }
 }

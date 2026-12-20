@@ -86,7 +86,7 @@ export default function Hero({ onExploreProjects }: HeroProps) {
 
       {/* 3. Full-Bleed Studio Radial Illumination (never clipped by a smaller box) */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_46%_at_50%_44%,rgba(37,99,235,0.14)_0%,rgba(37,99,235,0.05)_42%,transparent_78%)] z-[2]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_46%_at_50%_44%,rgba(37,99,235,0.085)_0%,rgba(37,99,235,0.025)_42%,transparent_78%)] z-[2]"
         aria-hidden="true"
       />
 
@@ -129,7 +129,7 @@ export default function Hero({ onExploreProjects }: HeroProps) {
                   viewBox="0 0 110 80"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-full h-full drop-shadow-[0_4px_16px_rgba(37,99,235,0.3)]"
+                  className="w-full h-full drop-shadow-[0_3px_10px_rgba(37,99,235,0.16)]"
                   aria-hidden="true"
                 >
                   <g transform="skewX(-28)">
@@ -201,7 +201,7 @@ export default function Hero({ onExploreProjects }: HeroProps) {
               transition={{ duration: 0.55, delay: shouldReduceMotion ? 0 : 0.65, ease: [0.16, 1, 0.3, 1] }}
               className="font-display text-2xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-bold tracking-tight leading-[1.14]"
             >
-              <span className="bg-gradient-to-r from-blue-400 via-blue-300 to-white bg-clip-text text-transparent inline-block pb-1">
+              <span className="bg-gradient-to-r from-blue-300 via-[#B2C6EC] to-[#E3E8F2] bg-clip-text text-transparent inline-block pb-1">
                 soluciones digitales.
               </span>
             </motion.div>
@@ -228,7 +228,7 @@ export default function Hero({ onExploreProjects }: HeroProps) {
           <button
             type="button"
             onClick={onExploreProjects}
-            className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-all duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap"
+            className="group inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 text-sm font-semibold text-white bg-[#2856BA] hover:bg-[#3267D4] rounded-xl transition-all duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap"
           >
             <span>Nuestros servicios</span>
             <ArrowDown className="w-3.5 h-3.5 text-white group-hover:translate-y-0.5 transition-transform duration-150" />
@@ -237,7 +237,7 @@ export default function Hero({ onExploreProjects }: HeroProps) {
           <button
             type="button"
             onClick={() => scrollToSection('proyectos')}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-white/25 rounded-lg transition-all duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 text-sm font-semibold text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 rounded-xl transition-all duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap"
           >
             <span>Ver proyectos</span>
           </button>

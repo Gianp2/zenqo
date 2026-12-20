@@ -64,10 +64,10 @@ export default function AboutUs() {
             <p className="text-xs font-semibold tracking-wider text-blue-400 uppercase mb-2.5">
               Quiénes somos · ZENQO
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight mb-3 [text-wrap:balance]">
+            <h2 className="font-display text-[1.65rem] sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight leading-tight mb-3 [text-wrap:balance]">
               Software y diseño web enfocado en hacer crecer tu negocio.
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xl [text-wrap:balance]">
+            <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed max-w-xl [text-wrap:balance]">
               Ayudamos a comercios y empresas a transformar su presencia digital en un canal de ventas real: rápido, claro y sin intermediarios.
             </p>
           </motion.div>
@@ -82,7 +82,7 @@ export default function AboutUs() {
               delay: shouldReduceMotion ? 0 : 0.06,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="lg:col-span-5 grid grid-cols-2 rounded-xl bg-[#080B12] border border-white/[0.08] overflow-hidden"
+            className="lg:col-span-5 grid grid-cols-2 rounded-2xl bg-[#0B0F18] border border-white/[0.08] overflow-hidden"
           >
             {metrics.map((m, idx) => (
               <div
@@ -113,10 +113,10 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 relative rounded-xl bg-gradient-to-b from-[#0C1220] to-[#080B12] border border-blue-500/25 p-6 sm:p-7 flex flex-col justify-between overflow-hidden"
+            className="lg:col-span-5 relative rounded-2xl bg-[#0D1420] border border-white/[0.10] p-6 sm:p-7 flex flex-col justify-between overflow-hidden"
           >
             <div
-              className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-blue-500/45 to-transparent"
+              className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/20 to-transparent"
               aria-hidden="true"
             />
 
@@ -127,7 +127,7 @@ export default function AboutUs() {
               <h3 className="font-display text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-2.5 [text-wrap:balance]">
                 Tecnología simple de usar, sólida por dentro.
               </h3>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
+              <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed mb-5">
                 No vendemos soluciones enlatadas. Cada proyecto se construye a medida para que cargue al instante y te dé control total.
               </p>
 
@@ -135,7 +135,7 @@ export default function AboutUs() {
                 {highlights.map((item, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300"
+                    className="flex items-start gap-2.5 text-sm text-slate-300"
                   >
                     <Check className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                     <span>{item}</span>
@@ -166,7 +166,7 @@ export default function AboutUs() {
               delay: shouldReduceMotion ? 0 : 0.06,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="lg:col-span-7 rounded-xl bg-[#080B12] border border-white/[0.07] divide-y divide-white/[0.06] flex flex-col justify-between overflow-hidden"
+            className="lg:col-span-7 rounded-2xl bg-[#0B0F18] border border-white/[0.07] divide-y divide-white/[0.06] flex flex-col justify-between overflow-hidden"
           >
             {pillars.map((pillar, idx) => {
               const Icon = pillar.icon;
@@ -175,7 +175,7 @@ export default function AboutUs() {
                   key={idx}
                   className="p-5 sm:p-6 flex items-start gap-4 hover:bg-white/[0.02] transition-colors duration-200 flex-1"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-blue-400 shrink-0 mt-0.5">
+                  <div className="w-10 h-10 rounded-xl bg-blue-400/[0.07] flex items-center justify-center text-blue-400 shrink-0 mt-0.5">
                     <Icon className="w-4 h-4" />
                   </div>
 
@@ -188,7 +188,7 @@ export default function AboutUs() {
                         {pillar.index} · {pillar.tag}
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>

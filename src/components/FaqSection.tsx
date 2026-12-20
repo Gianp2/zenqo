@@ -59,10 +59,10 @@ export default function FaqSection() {
           <p className="text-xs font-semibold tracking-wider text-blue-400 uppercase mb-2">
             Preguntas frecuentes
           </p>
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight mb-2 [text-wrap:balance]">
+          <h2 className="font-display text-[1.65rem] sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight leading-tight mb-2 [text-wrap:balance]">
             Dudas frecuentes antes de empezar.
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md mx-auto [text-wrap:balance]">
+          <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed max-w-md mx-auto [text-wrap:balance]">
             Respuestas claras sobre tiempos, pagos y funcionamiento.
           </p>
         </motion.div>
@@ -82,10 +82,10 @@ export default function FaqSection() {
                   delay: shouldReduceMotion ? 0 : idx * 0.04,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`rounded-xl border transition-colors duration-200 overflow-hidden ${
+                className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
                   isOpen
-                    ? 'bg-[#0B0F18] border-blue-500/35'
-                    : 'bg-[#080B12] border-white/[0.06] hover:border-white/[0.14]'
+                    ? 'bg-[#101520] border-blue-400/25'
+                    : 'bg-[#0B0F18] border-white/[0.08] hover:border-white/[0.14]'
                 }`}
               >
                 <button
@@ -100,7 +100,7 @@ export default function FaqSection() {
                   <div
                     className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border transition-transform duration-200 ${
                       isOpen
-                        ? 'bg-blue-600 border-blue-500 text-white rotate-180'
+                        ? 'bg-white/[0.06] border-white/[0.08] text-blue-300 rotate-180'
                         : 'bg-white/[0.03] border-white/[0.08] text-slate-400'
                     }`}
                   >
@@ -116,7 +116,7 @@ export default function FaqSection() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: shouldReduceMotion ? 0.1 : 0.25, ease: 'easeInOut' }}
                     >
-                      <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 text-xs sm:text-sm text-[#D9DDE6]/90 leading-relaxed border-t border-white/[0.04]">
+                      <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-3 text-sm text-[#D9DDE6]/90 leading-relaxed border-t border-white/[0.04]">
                         {faq.answer}
                       </div>
                     </motion.div>
